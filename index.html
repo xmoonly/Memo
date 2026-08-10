@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- STAGE 1: Logo Screen -->
+<div id="start-overlay">
+  <h1>Memo</h1>
+  <p>- 点击开始 -</p>
+</div>
+
+<!-- STAGE 2: Multi-Save Selection Screen -->
+<div id="save-overlay">
+  <h2>请选择一个记忆记录盘</h2>
+  <div id="slot-select-container"></div>
+</div>
+
+<div id="top-bar">
+  <div class="game-title">Memo</div>
+  <button class="top-bar-btn" data-screen="main" id="btn-main">主界面</button>
+  <button class="top-bar-btn" data-screen="encyclopedia" id="btn-ency">图鉴</button>
+  <button class="top-bar-btn" data-screen="shop" id="btn-shop">商店</button>
+  <button class="top-bar-btn" data-screen="inventory" id="btn-inv">背包</button>
+  <div id="gold-display"><div class="gold-icon"></div><span id="gold-count">0</span></div>
+  <button class="top-bar-btn gold-game-btn" id="btn-minigames" data-screen="minigames">金币游戏</button>
+</div>
+
+<div class="screen active" id="screen-main">
+  <div class="tanks-container" id="tanks-container"></div>
+  <div class="main-actions">
+    <button class="action-btn" id="btn-catch">打 捞 水 母</button>
+    <div class="water-tip" id="main-water-tip">💡需要先在【商店】购买【基础海水】🧪 解锁打捞！</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-encyclopedia"><div class="ency-header">水 母 图 鉴</div><div class="ency-grid" id="ency-grid"></div></div>
+
+<div class="screen" id="screen-shop">
+  <div class="shop-inner-wrapper">
+    <div class="shop-header">商 店</div>
+    <div class="shop-container">
+      <div class="shop-sidebar" id="shop-sidebar">
+        <button class="shop-sidebar-btn active" data-cat="water">海水</button>
+        <button class="shop-sidebar-btn" data-cat="net">渔网</button>
+        <button class="shop-sidebar-btn" data-cat="tank">水母缸</button>
+        <button class="shop-sidebar-btn" data-cat="decor">装饰品</button>
+        <button class="shop-sidebar-btn" data-cat="sell" style="color:#ffd740;border-color:rgba(255,215,0,0.35);">出售水母</button>
+      </div>
+      <div class="shop-content">
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-inventory">
+  <div class="inv-inner-wrapper">
+    <div class="inv-header">背 包</div>
+    <div class="inv-grid" id="inv-grid"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-catch">
+  <div class="catch-ocean" id="catch-ocean"></div>
+  <div class="catch-hint" id="catch-hint">点击水母开始打捞</div>
+  <button class="catch-back-btn" id="catch-back">返回</button>
+</div>
+
+<div class="screen" id="screen-observe">
+  <div class="observe-ocean" id="observe-ocean"></div>
+  <div class="decor-drag-hint">💡在【布置装饰】中放置装饰品后，可在缸内自由拖拽摆放</div>
+  <button class="catch-back-btn" id="observe-back">返回</button>
+  <button class="catch-back-btn" id="observe-decor-toggle" style="left: auto; right: 16px; background: rgba(50,130,200,0.7); border-color: rgba(100,180,255,0.4);">布置装饰</button>
+  <div id="decor-panel" class="decor-panel">
+    <h3>布置水母缸造景</h3>
+    <div class="decor-panel-grid" id="decor-panel-grid"></div>
+  </div>
+  <div class="observe-popover" id="observe-popover"></div>
+</div>
+
+<div class="screen" id="screen-qte">
+  <div class="qte-bg"></div>
+  <div class="qte-header">
+    <div class="qte-species-name" id="qte-species-name"></div>
+    <div style="display:flex;align-items:center;gap:15px;">
+      <div class="qte-score-display">分数: <span id="qte-score">0</span></div>
+      <div class="qte-combo" id="qte-combo"></div>
+      <button class="top-bar-btn" id="qte-quit-btn" style="background:rgba(240,80,80,0.25); border-color:rgba(240,80,80,0.45); color:#ff8080;">退出打捞</button>
+    </div>
+  </div>
+  <div class="qte-jellyfish-area" id="qte-jf-area"></div>
+  <div class="qte-lane" id="qte-lane"><div class="qte-hit-zone"><div class="qte-hit-zone-label">HIT</div></div><div class="qte-feedback" id="qte-feedback"></div></div>
+  <div class="qte-results" id="qte-results"><div class="qte-results-card" id="qte-results-card"></div></div>
+</div>
+
+<div class="screen" id="screen-minigames">
+  <div class="mg-header">金 币 游 戏</div>
+  <div class="mg-sub">通过趣味小游戏赚取金币</div>
+  <div class="mg-grid" id="mg-grid"></div>
+  <button class="action-btn" id="mg-back-btn" style="padding:8px 26px;font-size:13px;margin-top:10px;">返回主界面</button>
+</div>
+
+<!-- SPECIAL CG HIGHLIGHT MODAL -->
+<div class="cg-modal-overlay" id="cg-modal-overlay">
+  <div class="cg-card">
+    <div class="cg-title" id="cg-title">✨ 特殊行为 CG 触发 ✨</div>
+    <div id="cg-display"></div>
+    <div class="cg-desc" id="cg-desc"></div>
+    <button class="action-btn" id="cg-close-btn" style="padding:8px 24px;font-size:13px;">收 下 记 录</button>
+  </div>
+</div>
+
+<div class="ency-detail-overlay" id="ency-detail-overlay"><div class="ency-detail" id="ency-detail"></div></div>
+<div class="mg-play-overlay" id="mg-play-overlay"><div class="mg-play-box" id="mg-play-box"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- 脚本引入 -->
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/state.js"></script>
+<script src="js/observe.js"></script>
+<script src="js/catch.js"></script>
+<script src="js/qte.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
